@@ -1,9 +1,9 @@
 ---
-name: netbank
+name: netfin
 description: "Use when writing, reviewing or fixing C# code that uses Net.Code.BankStatements. Gives the call for each task, the rules to follow, and the fix for each error."
 ---
 
-<!-- Generated from docs/FOR_AGENTS.md by: dotnet run --project Net.Code.BankStatements.Site -- docs --skill plugins/netbank/skills/netbank/SKILL.md. Do not edit. -->
+<!-- Generated from docs/FOR_AGENTS.md by: dotnet run --project Net.Code.BankStatements.Site -- docs --skill plugins/netfin/skills/netfin/SKILL.md. Do not edit. -->
 
 # For agents
 

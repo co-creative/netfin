@@ -2075,13 +2075,13 @@ deployments:
   content_hash: sha256:ceb87d0cce23138459915541b76d0a35c0e20ecf7ab8572b1c871cffb4e37b12
 - kind: project-relative
   target: copilot
-  value: .github/instructions/netbank.instructions.md
+  value: .github/instructions/netfin.instructions.md
   runtime: null
   scope: project
   owners:
   - .
   active_owner: .
-  content_hash: sha256:08943b649f8e9cfa62f02b265dbac53ed489d4368bae9a3ab2788d3b43228775
+  content_hash: sha256:f793c248022db24adba93d96ddbdf3c801a440bddccd46954a4076e7295445cb
 - kind: uri
   target: mcp
   value: microsoft-learn
@@ -2277,6 +2277,6 @@ mcp_target_servers:
   - microsoft-learn
   - roslynk
 local_deployed_files:
-- .github/instructions/netbank.instructions.md
+- .github/instructions/netfin.instructions.md
 local_deployed_file_hashes:
-  .github/instructions/netbank.instructions.md: sha256:08943b649f8e9cfa62f02b265dbac53ed489d4368bae9a3ab2788d3b43228775
+  .github/instructions/netfin.instructions.md: sha256:f793c248022db24adba93d96ddbdf3c801a440bddccd46954a4076e7295445cb

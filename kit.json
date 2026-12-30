@@ -1,5 +1,5 @@
 {
-  "repository": "co-creative/netbank",
+  "repository": "co-creative/netfin",
   "defaultBranch": "master",
   "solution": "Net.Code.BankStatements.slnx",
   "packages": ["Net.Code.BankStatements"],

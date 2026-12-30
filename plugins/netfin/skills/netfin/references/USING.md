@@ -1,4 +1,4 @@
-<!-- Generated from docs/USING.md by: dotnet run --project Net.Code.BankStatements.Site -- docs --skill plugins/netbank/skills/netbank/SKILL.md. Do not edit. -->
+<!-- Generated from docs/USING.md by: dotnet run --project Net.Code.BankStatements.Site -- docs --skill plugins/netfin/skills/netfin/SKILL.md. Do not edit. -->
 
 # Reading statements
 

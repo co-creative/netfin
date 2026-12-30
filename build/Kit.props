@@ -21,9 +21,9 @@
     <Authors>Jeroen Haegebaert</Authors>
     <Company>co-creative</Company>
     <RepositoryType>git</RepositoryType>
-    <RepositoryUrl>https://github.com/co-creative/netbank</RepositoryUrl>
-    <PackageProjectUrl>https://co-creative.github.io/netbank/</PackageProjectUrl>
-    <PackageReleaseNotes>https://co-creative.github.io/netbank/RELEASE_NOTES.html</PackageReleaseNotes>
+    <RepositoryUrl>https://github.com/co-creative/netfin</RepositoryUrl>
+    <PackageProjectUrl>https://co-creative.github.io/netfin/</PackageProjectUrl>
+    <PackageReleaseNotes>https://co-creative.github.io/netfin/RELEASE_NOTES.html</PackageReleaseNotes>
     <PublishRepositoryUrl>true</PublishRepositoryUrl>
     <EmbedUntrackedSources>true</EmbedUntrackedSources>
     <IncludeSymbols>true</IncludeSymbols>

@@ -9,7 +9,7 @@ namespace Net.Code.BankStatements.Tests;
 /// </summary>
 public sealed class AgentSkillTests
 {
-    private const string SkillPath = "plugins/netbank/skills/netbank/SKILL.md";
+    private const string SkillPath = "plugins/netfin/skills/netfin/SKILL.md";
     private const string RegenerateCommand = "dotnet run --project Net.Code.BankStatements.Site -- docs --skill " + SkillPath;
 
     [Test]
@@ -23,9 +23,9 @@ public sealed class AgentSkillTests
     [Test]
     public async Task The_plugin_has_the_name_of_the_repository_and_no_version()
     {
-        using var plugin = JsonDocument.Parse(File.ReadAllText(Path.Combine(Repository.Root, "plugins", "netbank", ".claude-plugin", "plugin.json")));
+        using var plugin = JsonDocument.Parse(File.ReadAllText(Path.Combine(Repository.Root, "plugins", "netfin", ".claude-plugin", "plugin.json")));
 
-        await Assert.That(plugin.RootElement.GetProperty("name").GetString()).IsEqualTo("netbank");
+        await Assert.That(plugin.RootElement.GetProperty("name").GetString()).IsEqualTo("netfin");
 
         // Without a version, Claude Code takes the commit as the version, so every commit is an update.
         await Assert.That(plugin.RootElement.TryGetProperty("version", out _)).IsFalse();

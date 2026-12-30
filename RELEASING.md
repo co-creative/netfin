@@ -8,7 +8,7 @@ same way, from `co-creative/library-kit`.
 
 ## Setup (done once)
 
-1. nuget.org *Trusted Publishing* policy for `Net.Code.BankStatements`: owner `co-creative`, repository `netbank`,
+1. nuget.org *Trusted Publishing* policy for `Net.Code.BankStatements`: owner `co-creative`, repository `netfin`,
    workflow file `release.yml`, environment `release`.
 2. GitHub environment `release` with the secret `NUGET_USER`: the nuget.org profile name, not the email address.
 3. *Settings > Pages > Source*: *GitHub Actions*.

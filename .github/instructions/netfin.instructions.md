@@ -1,11 +1,11 @@
 ---
-description: Rules specific to netbank, Net.Code.BankStatements (owned by this repository; compiled into AGENTS.md with the library rules)
+description: Rules specific to netfin, Net.Code.BankStatements (owned by this repository; compiled into AGENTS.md with the library rules)
 applyTo: "**"
 ---
 
-# netbank (Net.Code.BankStatements)
+# netfin (Net.Code.BankStatements)
 
-Reads bank statement exports into one transaction type for .NET. Package `Net.Code.BankStatements` on nuget.org; repository `co-creative/netbank`.
+Reads bank statement exports into one transaction type for .NET. Package `Net.Code.BankStatements` on nuget.org; repository `co-creative/netfin`.
 
 ## Repository
 

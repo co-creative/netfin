@@ -1,6 +1,6 @@
 # All pages
 
-The Net.Code.BankStatements documentation, published at [co-creative.github.io/netbank](https://co-creative.github.io/netbank/). The Markdown files in this folder are the source of the site; `site.json` sets the order of the navigation.
+The Net.Code.BankStatements documentation, published at [co-creative.github.io/netfin](https://co-creative.github.io/netfin/). The Markdown files in this folder are the source of the site; `site.json` sets the order of the navigation.
 
 ## Get started
 
