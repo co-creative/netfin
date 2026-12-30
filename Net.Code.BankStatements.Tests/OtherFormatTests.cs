@@ -29,6 +29,14 @@ public sealed class OtherFormatTests
     }
 
     [Test]
+    public async Task A_payment_without_a_number_is_pending()
+    {
+        var statement = Samples.Csv(Samples.FortisHeader, Fortis(details: "OVERSCHRIJVING").Replace("2026-00007", "2026-", StringComparison.Ordinal));
+        await Assert.That(statement.Transactions).IsEmpty();
+        await Assert.That(statement.Skipped.Single()).IsEqualTo(new SkippedLine(2, SkipReason.Pending, "OVERSCHRIJVING"));
+    }
+
+    [Test]
     public async Task Details_without_an_address_give_no_address() =>
         await Assert.That(Samples.Csv(Samples.FortisHeader, Fortis(details: "BETALING MET DEBETKAART VOORBEELD AN 05/01/2026")).Transactions.Single().CounterpartyAddress).IsNull();
 

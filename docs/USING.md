@@ -37,8 +37,9 @@ ING numbers the transactions from 1 every year, so the reference has the year of
 
 ## Lines that are not transactions
 
-`Skipped` lists them with a reason: `Notice` for a message from the bank without an amount, and `Refused` for a payment
-that BNP Paribas Fortis refused.
+`Skipped` lists them with a reason: `Notice` for a message from the bank without an amount, `Refused` for a payment
+that BNP Paribas Fortis refused, and `Pending` for a payment that it hasn't numbered yet. A pending payment is a transaction
+in a later export.
 
 ## Errors
 

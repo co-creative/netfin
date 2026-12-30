@@ -12,7 +12,8 @@ internal static class Samples
     public const string Other = "BE68539007547034";
 
     public const string IngHeader = "Rekeningnummer;Naam van de rekening;Rekening tegenpartij;Omzetnummer;Boekingsdatum;Valutadatum;Bedrag;Munteenheid;Omschrijving;Detail van de omzet;Bericht";
-    public const string FortisHeader = "Volgnummer;Uitvoeringsdatum;Valutadatum;Bedrag;Valuta rekening;Rekening;Type verrichting;Tegenpartij;Naam van de tegenpartij;Mededeling;Details;Status;Reden van weigering";
+    public const string IngEnglishHeader = "Account Number;Account Name;Counterparty account;Entry number;Booking date;Value date;Amount;Currency;Description;Entry Details;Message";
+    public const string FortisHeader = "Volgnummer;Uitvoeringsdatum;Valutadatum;Bedrag;Valuta rekening;Rekeningnummer;Type verrichting;Tegenpartij;Naam van de tegenpartij;Mededeling;Details;Status;Reden van weigering";
     public static readonly string[] ArgentaHeader = ["Rekening", "Boekdatum", "Valutadatum", "Referentie", "Beschrijving", "Bedrag", "Munt", "Verrichtingsdatum", "Rekening tegenpartij", "Naam tegenpartij", "Mededeling"];
 
     public static BankStatement Csv(params string[] lines) => Read(Encoding.UTF8.GetBytes(string.Join("\r\n", lines)));

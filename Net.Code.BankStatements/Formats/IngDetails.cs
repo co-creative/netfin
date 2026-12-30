@@ -31,11 +31,13 @@ internal static partial class IngDetails
         // "Van: NAME   STREET 1   3500   CITY   België   IBAN: BE12..."
         if (NameThenAccount().Match(text) is { Success: true } block)
         {
-            var parts = Columns().Split(block.Groups["block"].Value.Trim());
-            var (name, address) = parts.Length > 1
-                ? (parts[0], Addresses.Parse(string.Join(' ', parts[1..])))
-                : Addresses.Split(parts[0]);
-            return (CleanName(name), Values.Account(block.Groups["account"].Value), address);
+            return NameAndAddress(block);
+        }
+
+        // "Betalingsopdracht:   Opdrachtgever:   IBAN: BE12...   NAME   STREET 1   3500   CITY   Mededeling: ..."
+        if (AccountThenName().Match(text) is { Success: true } order)
+        {
+            return NameAndAddress(order);
         }
 
         // "debiteren wij uw rekening voor: NAME   Identificatienr: ...   Rekening: BE12..."
@@ -61,6 +63,15 @@ internal static partial class IngDetails
         return AccountPayment().Match(text) is { Success: true } payment ? (CleanName(payment.Groups["name"].Value), null, null) : (null, null, null);
     }
 
+    private static (string? Name, string? Account, PostalAddress? Address) NameAndAddress(Match match)
+    {
+        var parts = Columns().Split(match.Groups["block"].Value.Trim());
+        var (name, address) = parts.Length > 1
+            ? (parts[0], Addresses.Parse(string.Join(' ', parts[1..])))
+            : Addresses.Split(parts[0]);
+        return (CleanName(name), Values.Account(match.Groups["account"].Value), address);
+    }
+
     private static string? MessageIn(string text) =>
         Message().Match(text) is { Success: true } m && Values.Clean(m.Groups["message"].Value) is { } message ? message : null;
 
@@ -73,6 +84,9 @@ internal static partial class IngDetails
 
     [GeneratedRegex(@"\b" + Labels + @"\s*(?<block>[^:]+?)\s+IBAN\s?:\s*(?<account>[A-Z]{2}\d{2}[A-Z0-9]{11,30})\b", RegexOptions.IgnoreCase)]
     private static partial Regex NameThenAccount();
+
+    [GeneratedRegex(@"\bBetalingsopdracht\s?:\s*(?:Opdrachtgever|Begunstigde)\s?:\s*IBAN\s?:\s*(?<account>[A-Z]{2}\d{2}[A-Z0-9]{11,30})\s+(?<block>[^:]+?)\s*(?=(?:Mededeling|Referentie opdrachtgever|Uiteindelijke \w+|Persoonlijke info)\s?:|$)", RegexOptions.IgnoreCase)]
+    private static partial Regex AccountThenName();
 
     [GeneratedRegex(@"debiteren wij uw rekening voor\s?:\s*(?<name>.+?)\s*(?:Identificatie\w*\s?:|Rekening\s?:|Mededeling\s?:|$)", RegexOptions.IgnoreCase | RegexOptions.Singleline)]
     private static partial Regex DirectDebit();

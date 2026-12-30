@@ -38,6 +38,7 @@ public sealed class IngCsvTests
 
     [Test]
     [Arguments("Overschrijving in euro (SEPA)          Van: AN VOORBEELD VZW          KERKSTRAAT 12          3500        HASSELT          België          IBAN: BE68539007547034          Mededeling:          gift")]
+    [Arguments("Betalingsopdracht:   Opdrachtgever:   IBAN: BE68539007547034   AN VOORBEELD VZW   KERKSTRAAT 12   3500    HASSELT   Mededeling:   gift")]
     [Arguments("Overschrijving in euro (SEPA) Van: AN VOORBEELD VZW KERKSTRAAT 12 3500 HASSELT IBAN: BE68539007547034 Mededeling: gift")]
     public async Task Finds_the_name_and_the_address_in_the_details(string details)
     {
@@ -86,6 +87,21 @@ public sealed class IngCsvTests
         var statement = Samples.Csv(Samples.IngHeader, Samples.IngLine("Info", amount: "0,00", notice: "Nieuwe tarieven"), Samples.IngLine("Iets", notice: "Let op"));
         await Assert.That(statement.Skipped.Single()).IsEqualTo(new SkippedLine(2, SkipReason.Notice, "Nieuwe tarieven"));
         await Assert.That(statement.Transactions.Single().Message).IsEqualTo("Let op");
+    }
+
+    [Test]
+    public async Task Reads_English_column_names()
+    {
+        var statement = Samples.Csv(Samples.IngEnglishHeader, Samples.IngLine("Overschrijving in euro (SEPA) Van: AN VOORBEELD - BE68539007547034"));
+        await Assert.That((statement.Format, statement.Transactions.Single().CounterpartyName)).IsEqualTo((BankStatementFormat.IngCsv, "AN VOORBEELD"));
+    }
+
+    [Test]
+    public async Task A_notice_can_be_without_an_amount_but_a_transaction_cannot()
+    {
+        var notice = $"{Samples.Account};JAN VOORBEELD;;3;02/01/2026;;;;;;Nieuwe tarieven";
+        await Assert.That(Samples.Csv(Samples.IngHeader, notice).Skipped.Single()).IsEqualTo(new SkippedLine(2, SkipReason.Notice, "Nieuwe tarieven"));
+        await Assert.That(() => Samples.Csv(Samples.IngHeader, Samples.IngLine("a", amount: ""))).Throws<BankStatementException>();
     }
 
     [Test]

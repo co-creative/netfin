@@ -6,7 +6,7 @@ namespace Net.Code.BankStatements.Formats;
 internal static partial class FortisCsv
 {
     public static BankStatement? TryRead(Table table) =>
-        !table.IsExcel && table.Has("Volgnummer", "Uitvoeringsdatum", "Valutadatum", "Bedrag", "Valuta rekening", "Rekening", "Type verrichting", "Details")
+        !table.IsExcel && table.Has("Volgnummer", "Uitvoeringsdatum", "Valutadatum", "Bedrag", "Valuta rekening", "Rekeningnummer", "Type verrichting", "Details")
             ? table.ToStatement(BankStatementFormat.BnpParibasFortisCsv, Read)
             : null;
 
@@ -19,11 +19,18 @@ internal static partial class FortisCsv
             return (null, new SkippedLine(cells.Line, SkipReason.Refused, cells.TextOrNull("Reden van weigering") ?? details ?? kind));
         }
 
+        // "2026-": the bank gives the number a day later. Without it, the next export would give the transaction a second time.
+        var number = cells.Required("Volgnummer");
+        if (number.EndsWith('-'))
+        {
+            return (null, new SkippedLine(cells.Line, SkipReason.Pending, details ?? kind));
+        }
+
         var name = Values.Clean(cells.TextOrNull("Naam van de tegenpartij"));
         return (new BankTransaction
         {
-            Account = Values.Account(cells.Required("Rekening"))!,
-            Reference = cells.Required("Volgnummer"),
+            Account = Values.Account(cells.Required("Rekeningnummer"))!,
+            Reference = number,
             BookingDate = cells.Date("Uitvoeringsdatum"),
             ValueDate = cells.Date("Valutadatum"),
             Amount = cells.Amount("Bedrag"),

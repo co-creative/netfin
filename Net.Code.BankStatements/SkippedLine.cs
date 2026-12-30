@@ -14,4 +14,7 @@ public enum SkipReason
 
     /// <summary>A payment that the bank refused, so no money moved.</summary>
     Refused,
+
+    /// <summary>A payment that the bank hasn't given a number yet. It is a transaction in a later export.</summary>
+    Pending,
 }

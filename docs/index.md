@@ -32,7 +32,8 @@ foreach (var t in statement.Transactions)
 | BNP Paribas Fortis | CSV |
 | Argenta | Excel (.xlsx) |
 
-Only exports with Dutch column names are read for now.
+ING can have Dutch or English column names; the others only Dutch ones. The layouts that ING and BNP Paribas Fortis used
+before about 2020 are not read: download those years again.
 
 ## When to choose something else
 
