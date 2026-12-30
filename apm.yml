@@ -1,0 +1,23 @@
+name: netbank
+version: 1.0.0
+description: Agent context for netbank (Net.Code.BankStatements)
+# Owned by this repository: the library rules, skills and tools come from the library kit's package co-creative-library;
+# the rules of this repository are in .apm/instructions/netbank.instructions.md.
+targets:
+  - claude
+  - codex
+  - copilot
+  - opencode
+dependencies:
+  apm:
+    - co-creative/library-kit/packages/co-creative-library#v1.4.0
+  mcp:
+    - name: roslynk
+      registry: false
+      transport: stdio
+      command: dnx
+      args: [Roslynk, --yes, --, stdio]
+    - name: microsoft-learn
+      registry: false
+      transport: http
+      url: https://learn.microsoft.com/api/mcp

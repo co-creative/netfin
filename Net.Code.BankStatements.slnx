@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="Net.Code.BankStatements/Net.Code.BankStatements.csproj" />
+  <Project Path="Net.Code.BankStatements.Playground/Net.Code.BankStatements.Playground.csproj" />
+  <Project Path="Net.Code.BankStatements.Site/Net.Code.BankStatements.Site.csproj" />
+  <Project Path="Net.Code.BankStatements.Tests/Net.Code.BankStatements.Tests.csproj" />
+</Solution>

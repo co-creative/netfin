@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <IsPackable>true</IsPackable>
+    <PackageId>Net.Code.BankStatements</PackageId>
+    <Description>Reads bank statement exports into one transaction type for .NET.</Description>
+    <Copyright>Copyright 2026 Jeroen Haegebaert</Copyright>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <PackageTags>bank;statement;transactions;csv;ing;fortis;argenta;belgium</PackageTags>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Net.Code.Csv" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="Net.Code.BankStatements.Tests" />
+  </ItemGroup>
+
+</Project>

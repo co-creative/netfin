@@ -1,0 +1,63 @@
+@using Microsoft.AspNetCore.Components.Forms
+@using Net.Code.BankStatements
+
+<main class="playground">
+    <h1>Net.Code.BankStatements playground</h1>
+    <p>Choose a statement of ING or BNP Paribas Fortis (CSV) or Argenta (Excel). The file stays in your browser.</p>
+    <p><label>Statement <InputFile OnChange="ReadAsync" accept=".csv,.xlsx" /></label></p>
+
+    @if (_error is not null)
+    {
+        <p role="alert">@_error</p>
+    }
+
+    @if (_statement is { } statement)
+    {
+        <p role="status">@statement.Format: @statement.Transactions.Count transactions, @statement.Skipped.Count skipped lines.</p>
+        <table>
+            <thead><tr><th>Date</th><th>Amount</th><th>Other party</th><th>Account</th><th>Message</th><th>Reference</th></tr></thead>
+            <tbody>
+                @foreach (var t in statement.Transactions.Take(MaxRows))
+                {
+                    <tr>
+                        <td>@t.ValueDate.ToString("yyyy-MM-dd")</td>
+                        <td>@t.Amount.ToString("N2") @t.Currency</td>
+                        <td>@t.CounterpartyName</td>
+                        <td>@t.CounterpartyAccount</td>
+                        <td>@t.Message</td>
+                        <td>@t.Reference</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+        @if (statement.Transactions.Count > MaxRows)
+        {
+            <p>These are the first @MaxRows transactions.</p>
+        }
+    }
+</main>
+
+@code {
+    private const int MaxRows = 500;
+    private BankStatement? _statement;
+    private string? _error;
+
+    private async Task ReadAsync(InputFileChangeEventArgs e)
+    {
+        (_statement, _error) = (null, null);
+        if (e.FileCount == 0)
+        {
+            return;
+        }
+
+        try
+        {
+            await using var stream = e.File.OpenReadStream(maxAllowedSize: 20_000_000);
+            _statement = await BankStatement.ReadAsync(stream);
+        }
+        catch (Exception ex) when (ex is BankStatementException or IOException)
+        {
+            _error = ex.Message;
+        }
+    }
+}

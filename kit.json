@@ -1,0 +1,11 @@
+{
+  "repository": "co-creative/netbank",
+  "defaultBranch": "master",
+  "solution": "Net.Code.BankStatements.slnx",
+  "packages": ["Net.Code.BankStatements"],
+  "versionProject": "Net.Code.BankStatements/Net.Code.BankStatements.csproj",
+  "site": {
+    "host": "Net.Code.BankStatements.Site/Net.Code.BankStatements.Site.csproj",
+    "playground": "Net.Code.BankStatements.Playground/Net.Code.BankStatements.Playground.csproj"
+  }
+}
